@@ -1,0 +1,73 @@
+const patron = /^\s*([+-]?\d+(?:\.\d+)?)\s*([+\-*\/%])\s*([+-]?\d+(?:\.\d+)?)\s*$/;
+
+function calcular() {
+
+    try {
+
+        // Pedimos la operación
+        let entrada = prompt("Introduce una operación:");
+
+        // Comprobamos si está vacía
+        if (entrada === null || entrada.trim() === "") {
+            throw new Error("No has introducido ninguna operación.");
+        }
+
+        // Comprobamos si cumple la expresión regular
+        let partes = entrada.match(patron);
+
+        if (partes === null) {
+            throw new Error("La operación está mal escrita.");
+        }
+
+        // Separamos los números y el operador
+        let num1 = parseFloat(partes[1]);
+        let operador = partes[2];
+        let num2 = parseFloat(partes[3]);
+
+        let resultado;
+
+        // Realizamos la operación
+        switch (operador) {
+
+            case "+":
+                resultado = num1 + num2;
+                break;
+
+            case "-":
+                resultado = num1 - num2;
+                break;
+
+            case "*":
+                resultado = num1 * num2;
+                break;
+
+            case "/":
+                if (num2 === 0) {
+                    throw new Error("No se puede dividir entre cero.");
+                }
+                resultado = num1 / num2;
+                break;
+
+            case "%":
+                if (num2 === 0) {
+                    throw new Error("No se puede calcular el módulo entre cero.");
+                }
+                resultado = num1 % num2;
+                break;
+        }
+
+        // Mostramos el resultado
+        console.log("Resultado: " + resultado);
+        alert("El resultado es: " + resultado);
+
+    } catch (error) {
+
+        // Capturamos el error
+        console.error("ERROR: " + error.message);
+        alert("Error: " + error.message);
+
+    }
+}
+
+// Ejecutamos la calculadora
+calcular();
